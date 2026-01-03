@@ -1,95 +1,66 @@
-# CS213 Object-Oriented Programming - Assignment 2
+# System-Simulation-Utils
 
-A collection of C++ utility programs and simulations demonstrating object-oriented principles, STL containers (`vector`, `map`, `set`), and file processing.
+A versatile C++ collection featuring system monitoring tools, cellular automata simulations, and text processing utilities. This project demonstrates object-oriented design patterns, STL container usage, and system-level interactions.
 
-## 🏫 Project Details
+## 📂 Repository Contents
 
-* **Course:** CS213 - Object Oriented Programming
-* **Institution:** Faculty of Computers and Artificial Intelligence, Cairo University (FCAI)
-* **Supervision:** Dr. Mohammed El-Ramly
+This repository contains four distinct CLI (Command Line Interface) applications:
 
-## 🛠️ Included Applications
+### 1. Game of Life Simulator
 
-### 1. Conway's Game of Life (`GameOfLife.cpp`)
+An interactive implementation of Conway's Game of Life.
 
-An interactive CLI implementation of the famous cellular automaton devised by John Horton Conway.
+* **Core Logic:** Simulates cellular automation where cells live, die, or reproduce based on neighbor count (Underpopulation < 2, Overpopulation > 3, Reproduction = 3).
+* **Interactive Mode:** Allows users to manually toggle cells using a cursor (`WASD` + `SPACE`) before starting the simulation.
+* **Visualization:** Uses console manipulation to render the grid and frame updates dynamically.
 
-* **Key Features:**
-  * **Interactive Grid:** Users can navigate the grid and manually toggle cells to create initial patterns.
-  * **Simulation Rules:**
-    * **Under/Overpopulation:** Live cells with < 2 or > 3 neighbors die.
-    * **Survival:** Live cells with 2 or 3 neighbors survive.
-    * **Reproduction:** Dead cells with exactly 3 neighbors become alive.
-  * **Controls:**
-    * `WASD`: Move cursor.
-    * `SPACE`: Toggle cell state (Alive/Dead).
-    * `ENTER`: Start simulation.
+### 2. Task Manager CLI
 
-### 2. Task Manager Simulator (`TaskManager.cpp`)
+A system utility that interfaces with Windows processes.
 
-A Windows-based CLI tool that fetches currently running system processes and allows sorting and analysis.
+* **Process Fetching:** Captures real-time process data (PID, Session Name, Memory Usage) using the Windows `tasklist` command.
+* **Sorting Algorithms:** Includes custom sorting options to view processes by Name, PID, or Memory Usage.
+* **Data Parsing:** Utilizes Regex to parse raw system output into structured C++ objects.
 
-* **Key Features:**
-  * **Live Data:** Fetches real-time process data using the Windows `tasklist` command.
-  * **Data Parsing:** Uses Regex to parse Process Name, PID, Session Name, Session #, and Memory Usage.
-  * **Sorting Options:**
-    * (A) Sort by Name (Alphabetical).
-    * (B) Sort by PID (Process ID).
-    * (C) Sort by Memory Usage.
+### 3. String & Document Utils
 
-### 3. StringSet & Document Similarity (`StringSet.cpp`)
+A mathematical set-theory tool applied to text documents.
 
-A tool for performing set operations on strings and calculating the similarity between text documents.
+* **Set Operations:** Performs **Union** (`+`) and **Intersection** (`*`) on sets of words from different documents.
+* **Similarity Analysis:** Calculates the Jaccard/Cosine-style similarity between two text files based on word overlap.
+* **File Parsing:** automatically tokenizes text and removes duplicates.
 
-* **Key Features:**
-  * **Input Handling:** Supports loading strings from files or direct input.
-  * **Set Operations:**
-    * **Union (`+`):** Combines two sets of unique words.
-    * **Intersection (`*`):** Finds common words between two sets.
-  * **Similarity Metric:** Computes the cosine similarity between two documents based on word overlap.
+### 4. Word Frequency Analyzer
 
-### 4. Word Frequency Counter (`WordFrequencyCounter.cpp`)
+A text analysis tool for file statistics.
 
-A text analysis tool that counts the occurrence of every word in a file.
+* **Sanitization:** Automatically strips punctuation (preserving hyphens) and normalizes text to lowercase.
+* **Frequency Mapping:** specific logic to count and report the occurrence of every unique word in a target file.
 
-* **Key Features:**
-  * **Case Insensitive:** Treating "Word" and "word" as identical.
-  * **Sanitization:** Automatically strips punctuation (keeping hyphens) from words.
-  * **Output:** Displays a list of unique words and their frequency counts.
+---
 
-## 🚀 Compilation & Usage
+### Build Commands (g++)
 
-### Prerequisites
-
-* A C++ Compiler (g++ recommended).
-* **Operating System:** Windows is required for `TaskManager.cpp` (due to `tasklist` command) and `GameOfLife.cpp` (due to `conio.h` and `cls`).
-
-### Compile Commands
+**1. Game of Life:**
 
 ```bash
-# Compile Game of Life
-g++ GameOfLife.cpp -o GameOfLife
-
-# Compile Task Manager
-g++ TaskManager.cpp -o TaskManager
-
-# Compile StringSet
-g++ StringSet.cpp -o StringSet
-
-# Compile Word Counter
-g++ WordFrequencyCounter.cpp -o WordCounter
+g++ GameOfLife.cpp -o game_of_life
 ```
+
+**2. Task Manager:**
 
 ```bash
-./GameOfLife
-./TaskManager
-./StringSet
-./WordCounter
+g++ TaskManager.cpp -o task_manager
 ```
 
-## 👥 Credits
+**3. String Utilities:**
 
-### Developed By
+```bash
+g++ StringSet.cpp -o string_utils
+```
 
-* Abdallah Mohamed
-* Loai Walid Hataba
+**4. Word Frequency:**
+
+```bash
+g++ WordFrequency.cpp -o word_freq
+```
